@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研画图"
+  short_description: "面向论文图表和算法示意图，整理信息层次、配色和字体，交付可编辑图稿"
+  default_prompt: "请用 $research-figure 整理这张论文图，核对数值和符号，压缩图内文字，调整配色与字体，并导出可编辑矢量图。"
