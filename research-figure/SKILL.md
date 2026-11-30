@@ -1,6 +1,6 @@
 ---
 name: research-figure
-description: Create or revise publication figures for research papers, including quantitative plots and algorithm or method diagrams. Use for 科研画图、论文配图、算法示意图、架构总览图、实验结果图, or requests to refine a paper figure's labels, palette, typography, TikZ layout, or vector exports.
+description: Create or revise publication figures for research papers, seminars, and mathematical derivations, including quantitative plots, architecture diagrams, and algorithm or optimization illustrations. Use for 科研画图、论文配图、算法示意图、数学推导图、组会配图、架构总览图、实验结果图、黑红蓝配色, or requests to refine a figure's labels, palette, typography, TikZ/Matplotlib layout, or vector exports.
 ---
 
 # 科研画图
@@ -15,11 +15,14 @@ description: Create or revise publication figures for research papers, including
 
 - **用图案替代纯文字框**：架构图与方法图优先用微型图元（带割线的简图、分层树、分块矩阵、稀疏条纹表、对齐向量等）直接呈现数据结构与运算，不要堆砌大段纯文字矩形框。
 - **只留必要的短标签**：图内保留读图必需的符号、数值、模式名和核心亮点；凡是图形、标题或箭头已表达清楚的浅灰解释小字一律删掉，把长句、推导和重复说明移到图注。统一分面编号、对齐方式、线宽和留白，连线尽量横平竖直、不穿框、不绕冗余回环。
-- **去“AI 味”的克制用色**：方法与架构示意图坚持纯白底、细黑线框、纯黑标题（不用大块彩色底框或蓝棕 PPT 撞色），仅用 1–2 种经典低饱和语义色落在核心图元与数据流上。实验图按类别、顺序或发散关系选色，并用文字、线型或形状帮助识别。
-- **匹配模板字体与工具**：有目标期刊/会议时，采用其最新模板尺寸与匹配字体（如 PVLDB/ACM 的 `libertine` + `newtxmath`，通用英文图稿可用 Arial 或 Helvetica），公式变量用斜体，数字和单位用正体。节点连线草稿可用 Excalidraw；与 LaTeX 正文字体和公式严格一致的架构/算法矢量图优先用原生 **TikZ (`standalone`)**；定量图用 Python 或 R 生成可复现脚本。绘制论文架构或方法示意图时，详见[示意图与配色](references/paper-diagrams.md)。
+- **去“AI 味”的克制用色（两套内置风格）**：坚持纯白底、细黑结构与纯黑标题（不用彩色大底框或重阴影），按场景选用：
+  - **顶会架构/方法图（PVLDB/SIGMOD）**：纯白底 + 细黑卡片框（`#111111`）+ 低饱和**天蓝 `#2A6BB0` / 草绿 `#3A7D32`** 语义色。
+  - **教科书/数学推导与组会图（黑红蓝风格）**：纯白底 + **墨黑 `#111827`** 主干 + **学术蓝 `#1D4ED8`**（原始/顺向/松弛）与 **深砖红 `#B91C1C`**（对偶/割边/增广/瓶颈）二元对比，仅在第 3 角色（如可达集/整数解）时克制引入**森林绿 `#15803D`**，非焦点元素退成浅灰 `#9CA3AF`；配合**节点全程具名、前后状态并排同色映射、实/虚线双重编码**。
+  - 实验图按类别、顺序或发散关系选色，并用文字、线型或形状帮助识别。
+- **匹配模板字体与工具**：有目标期刊/会议时，采用其最新模板尺寸与匹配字体（如 PVLDB/ACM 的 `libertine` + `newtxmath`，通用英文图稿可用 Arial 或 Helvetica），公式变量用斜体，数字和单位用正体。节点连线草稿可用 Excalidraw；与 LaTeX 正文字体和公式严格一致的架构/算法矢量图优先用原生 **TikZ (`standalone`)**；数学推导图、图论/网络流演变图、优化几何图与定量实验图优先用 **Python Matplotlib（300 DPI，`mathtext.fontset="cm"`，去上/右坐标轴）** 或 R 生成可复现脚本。完整配色表与代码模板详见[示意图与配色](references/paper-diagrams.md)。
 
 ## 预览审阅与导出交付
 
-- **先出单图预览，确认后再并入正文**：每次生成或迭代图稿，先单独编译导出高分辨率 PNG（如 240–260 DPI）与矢量 PDF/SVG 给作者审阅；**未经作者确认定稿前，不要直接重编整篇 LaTeX 论文**。
+- **先出单图预览，确认后再并入正文**：每次生成或迭代图稿，先单独编译导出高分辨率 PNG（如 240–300 DPI）与矢量 PDF/SVG 给作者审阅；**未经作者确认定稿前，不要直接重编整篇 LaTeX 论文**。
 - 打开实际导出的图，按论文放置栏宽逐框检查字号、公式、断线、圆点/文字重叠、边框穿透和裁切；缩小或转灰度确认分组、路径与重点仍可读。
 - 按需交付可编辑源文件（`.tex` / `.excalidraw` / `.py`）、矢量 PDF/SVG 以及指定分辨率 PNG。对照源数据或公式核对数字、分面编号与正文引用一致。

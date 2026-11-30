@@ -1,4 +1,4 @@
-# 论文架构图与方法示意图指南
+# 论文架构图、方法图与数学推导图指南
 
 ## 1. 用图形承载结构，拒绝“纯文字框图”
 
@@ -67,6 +67,86 @@ pdftoppm -png -r 260 -singlefile fig_overview.pdf fig_overview
 1. **视觉自检**：打开 `fig_overview.png` 逐框检查图元与文字是否重叠、箭头是否穿框或冗余、左右留白是否对称、最细小字缩放到双栏宽度后是否仍清晰。
 2. **先审后并**：把单图 PNG 交给作者确认后再拷贝 PDF 进正文目录并编译整篇论文。
 
-## 5. 可编辑草稿与格式规范
+## 5. 教科书 / 数学推导风（黑红蓝语义配色与 Matplotlib 规范）
+
+适合**图论/网络流演变、残量图与增广路、线性/整数/凸优化几何（可行域、割平面、对偶支撑线、间隙反例）以及组会/课程推导配图**。核心思路是 **80% 纯白留白 + 墨黑主干 + 蓝/红严格二元对比**，零彩色大底框、零重阴影，让读者一眼聚焦关键数学结构。
+
+### 5.1 黑红蓝语义配色表
+
+| 语义角色 | 主色 / 线条 (HEX) | 浅底填充 (HEX) | 典型用途 |
+|---|---|---|---|
+| 主结构 / 坐标轴 / 常规边 / 标题 | `#111827`（墨黑） | `#FFFFFF`（纯白） | 节点圆框、坐标轴、未改动有向边、主标题与公式主干 |
+| 语义色 A：学术蓝（原始 / 正向 / 松弛） | `#1D4ED8` | `#EFF6FF` | 原问题曲线与可行域、顺向流/常规更新边、LP 松弛解、定义概念 |
+| 语义色 B：深砖红（对偶 / 冲突 / 关键结论） | `#B91C1C` | `#FEF2F2` | 割边/最小割、增广路、反向反悔边、瓶颈/对偶间隙、最优解星标与关键不等号 |
+| 辅助语义色：森林绿（第 3 角色，按需） | `#15803D` | `#ECFDF5` | 可达集 $S$、合法整数解/凸包、Slater 内点、空边映射（仅在蓝/红不够区分时引入） |
+| 弱化上下文（背景边 / 辅助线） | `#6B7280` / `#9CA3AF` | `#F3F4F6` | 非增广路残量边、参考虚线、未激活约束或已淘汰状态 |
+
+> 若对比谱系图确需第 4 过渡类别（如 MILP 离散分支节点），可克制引入琥珀 `#B45309`（浅底 `#FFFBEB`）；单张推导图彩色种类不超过 3 种。
+
+### 5.2 算法与数学推导绘图的 4 条硬规则
+
+1. **节点全程具名，坐标跨图固定**：同一算法跨多张图或多子图演示时，所有中间顶点统一标斜体符号（如 $s, a, b, c, d, t$）并沿用同一套坐标布局，严禁匿名空圆。
+2. **状态演变必须“前后并排 + 同色映射”**：展示状态变化（如原流 $f$ → 残量图 $G_f$、增广路 $P$ → 新流 $f'$、LP 松弛 → 整数规划）时左右并排；挑 2–3 条代表边在左右两图用同色加粗一一对应，并在更新后的图上直接标出改动量（如 `+5`、`−5`、`10/10`），让读者无需回翻前图。
+3. **颜色 + 线型 + 线宽三重编码**：正向边与主曲线用实线 `-`（常规 `1.4–1.6pt`，焦点 `2.4–3.0pt`）；反向反悔边、割线、目标等值线与支撑切线用虚线 `--`；非焦点背景边退为浅灰细线（`#9CA3AF`，`1.2pt`），保证黑白打印或投影下仍可分辨。
+4. **坐标图极简去噪**：纯白底、隐藏上/右边框（`spines["top"/"right"].set_visible(False)`）、无框图例（`frameon=False`），把关键顶点坐标与结论直接标在曲线或拐点旁，避免把长说明堆进图例。
+
+### 5.3 Python / Matplotlib 300 DPI 可复用骨架
+
+```python
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle, FancyArrowPatch
+
+# 英文论文可用 ["Arial", "Helvetica", "DejaVu Sans"]；中文报告追加中文字体回退
+plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "PingFang SC", "DejaVu Sans"]
+plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["mathtext.fontset"] = "cm"
+
+INK, BLUE, RED = "#111827", "#1D4ED8", "#B91C1C"
+GREEN, GRAY, LIGHT_GRAY = "#15803D", "#6B7280", "#9CA3AF"
+BLUE_BG, RED_BG, GREEN_BG = "#EFF6FF", "#FEF2F2", "#ECFDF5"
+
+def draw_arrow(ax, p1, p2, shrinkA=16, shrinkB=16, color=INK, lw=1.6, ls="-",
+               rad=0.0, mutation_scale=14, zorder=3):
+    ax.add_patch(FancyArrowPatch(
+        p1, p2, connectionstyle=f"arc3,rad={rad}", arrowstyle="-|>",
+        shrinkA=shrinkA, shrinkB=shrinkB, color=color, linewidth=lw,
+        linestyle=ls, mutation_scale=mutation_scale, zorder=zorder,
+    ))
+
+def draw_node(ax, pos, label="", r=0.16, fc="#FFFFFF", ec=INK, lw=1.6,
+              fontsize=13, text_color=INK, italic=True, zorder=5):
+    ax.add_patch(Circle(pos, r, facecolor=fc, edgecolor=ec, linewidth=lw, zorder=zorder))
+    if label:
+        ax.text(pos[0], pos[1], label, ha="center", va="center",
+                fontsize=fontsize, color=text_color,
+                fontstyle="italic" if italic else "normal",
+                fontfamily="DejaVu Serif" if italic else "sans-serif",
+                fontweight="normal" if italic else "bold", zorder=zorder + 1)
+
+def style_axes(ax):
+    ax.set_facecolor("white")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color(INK)
+    ax.spines["bottom"].set_color(INK)
+```
+
+导出单图审阅时统一白底高分辨率 PNG（`dpi=300, facecolor="white"`），并同步导出矢量 PDF/SVG 供论文排版：
+
+```python
+fig.tight_layout(pad=0.2)
+fig.savefig("fig_derivation.png", dpi=300, facecolor="white")
+fig.savefig("fig_derivation.pdf", facecolor="white")
+```
+
+### 5.4 Matplotlib 常见避坑清单
+
+- **mathtext 语法与字体缺字**：Matplotlib 内置 mathtext 写 `\leq` / `\geq`（不要写 `\le` / `\ge`，否则会报解析错误）；下标统一用 `$x_1$`，不要直接写 Unicode 下标（`₁, ₂`）或特殊叉号（`✕`），避免中文字体缺字显示成方块。
+- **双向弯箭弧度方向**：`arc3,rad=±0.15` 的弯曲侧随 `p1 -> p2` 方向翻转（从左向右时 `rad < 0` 向上拱，从右向左时相反）；绘制正/反双向残量边后务必打开导出的 PNG 目视核对，确认弧线与文字标签贴在同一侧且不交叉。
+- **圆心留白与防裁切**：有向边接入圆形节点时按节点半径设置 `shrinkA`/`shrinkB`（典型 `15–17pt`），防止箭头尖端刺入圆框；保存前显式设定 `xlim`/`ylim` 留白再 `tight_layout`，防止外侧标签被切边。
+
+## 6. 可编辑草稿与格式规范
 
 使用 Excalidraw 时，将节点、文字和连接保留为可编辑图元；导出 SVG/PDF 时核对字体替代、公式下标与分面对齐。通用字体与矢量规格可参考 [Nature 图稿规格](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 和 [IEEE 图表指南](https://proceedingsoftheieee.ieee.org/resources/guidelines-for-figures-and-tables/)。
