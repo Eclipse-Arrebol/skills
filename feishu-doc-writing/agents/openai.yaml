@@ -1,4 +1,4 @@
 interface:
   display_name: "飞书文档写作与排版"
-  short_description: "按短段落、三级标题、表格和图示规范整理飞书技术文档，保留关键定义与细节"
-  default_prompt: "请用 $feishu-doc-writing 整理这篇飞书技术文档，语言简洁自然、层级不超过三级，合理使用表格、步骤、代码块和图示，并检查排版与技术准确性。"
+  short_description: "把对话与源码讲解整理成便于复习的飞书笔记，用短标题和自然段讲清原理与适用条件"
+  default_prompt: "请用 $feishu-doc-writing 整理这篇飞书笔记，让我只看目录就能定位问题，读正文能理解原理和适用条件，必要时再查源码细节。"
