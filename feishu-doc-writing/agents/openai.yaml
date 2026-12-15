@@ -1,4 +1,4 @@
 interface:
   display_name: "飞书文档写作与排版"
-  short_description: "用技术博客的方式讲清推理过程，在知识点末尾留下能独立阅读的复习要点"
-  default_prompt: "请用 $feishu-doc-writing 整理这篇飞书学习笔记，正文用具体例子讲清问题是怎样解决的，读完一个完整知识点后能快速回看结论和适用条件。"
+  short_description: "用实例展开推理，提炼复习要点，用 Excalidraw 绘制可编辑的手绘插图"
+  default_prompt: "请用 $feishu-doc-writing 整理这篇飞书学习笔记，正文用具体例子讲清问题是怎样解决的，节末提炼结论和适用条件，配图统一用 Excalidraw 手绘并保留源文件。"
