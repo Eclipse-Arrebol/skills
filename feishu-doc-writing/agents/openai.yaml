@@ -1,4 +1,4 @@
 interface:
   display_name: "飞书文档写作与排版"
-  short_description: "把对话与源码讲解整理成便于复习的飞书笔记，用短标题和自然段讲清原理与适用条件"
-  default_prompt: "请用 $feishu-doc-writing 整理这篇飞书笔记，让我只看目录就能定位问题，读正文能理解原理和适用条件，必要时再查源码细节。"
+  short_description: "用技术博客的方式讲清推理过程，在知识点末尾留下能独立阅读的复习要点"
+  default_prompt: "请用 $feishu-doc-writing 整理这篇飞书学习笔记，正文用具体例子讲清问题是怎样解决的，读完一个完整知识点后能快速回看结论和适用条件。"
